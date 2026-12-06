@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { FloatingEquipment } from './components/FloatingEquipment'
-import { Header } from './components/Header'
+import { DugoutHero } from './components/DugoutHero'
 import { BetaSignupForm } from './components/BetaSignupForm'
 import trackmanLogo from './assets/logos/trackman.svg'
 import gamechangerLogo from './assets/logos/gamechanger.svg'
@@ -19,74 +19,26 @@ export default function LandingPage() {
     <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <FloatingEquipment />
 
-      {/* Beta announcement banner */}
-      <div className="relative z-20 w-full bg-primary py-2.5 px-4 text-center">
-        <span className="font-semibold text-primary-foreground text-sm mr-3">
-          Limited spots available. Acceptance by application only.
-        </span>
-        <button
-          onClick={scrollToForm}
-          className="cursor-pointer rounded-md bg-primary-foreground px-3 py-1 text-xs font-bold text-primary transition-opacity hover:opacity-80"
-        >
-          Apply Now →
-        </button>
-      </div>
+      <DugoutHero onApply={scrollToForm} />
 
-      <Header />
-
-      {/* Hero */}
-      <section className="relative z-10 flex min-h-[88vh] flex-col items-center justify-center px-6 py-20 text-center">
-        {/* Radial glow behind hero */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 80% 60% at 50% 40%, oklch(0.83 0.17 86 / 0.04) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 30% 70%, oklch(0.33 0.14 265 / 0.3) 0%, transparent 60%)',
-          }}
-        />
-
-        <h1
-          className="font-display mb-6 max-w-full text-[clamp(1.25rem,calc(8.1vw_-_3.9px),6rem)] font-extrabold uppercase leading-none tracking-tight whitespace-nowrap"
-          style={{ animation: 'fadeInUp 0.55s 0.08s ease both', opacity: 0 }}
-        >
-          Track The Work.<br />
-          Understand The Data.<br />
-          <span className="text-primary">See The Progress.</span>
-        </h1>
-
-        {/* Replaced hero subtext with the demo video. Original copy:
-            "All Nine Sports gives high school and travel ball coaches one platform
-            to develop pitchers: track every bullpen with just a phone, keep every
-            arm healthy, and show every pitcher exactly how they're improving,
-            all season long." */}
-        <div
-          className="mb-10 w-full max-w-3xl overflow-hidden rounded-2xl border border-border/40 bg-card shadow-[0_0_60px_oklch(0.83_0.17_86_/_0.08)]"
-          style={{ animation: 'fadeInUp 0.55s 0.18s ease both', opacity: 0 }}
-        >
-          <div className="relative h-0 pb-[42.1875%]">
-            <iframe
-              src="https://www.loom.com/embed/4190d9ad4a8a4c7fa61e648bc3ff253a"
-              title="All Nine Sports demo"
-              frameBorder="0"
-              allowFullScreen
-              className="absolute inset-0 h-full w-full"
-            />
+      {/* Demo video */}
+      <section className="relative z-10 px-6 pb-16 pt-24">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="font-display mb-8 text-4xl font-bold uppercase tracking-wide md:text-5xl">
+            Watch a bullpen get charted
+          </h2>
+          <div className="overflow-hidden rounded-2xl bg-card">
+            <div className="relative h-0 pb-[42.1875%]">
+              <iframe
+                src="https://www.loom.com/embed/4190d9ad4a8a4c7fa61e648bc3ff253a"
+                title="All Nine Sports demo"
+                frameBorder="0"
+                allowFullScreen
+                loading="lazy"
+                className="absolute inset-0 h-full w-full"
+              />
+            </div>
           </div>
-        </div>
-
-        <div
-          className="flex flex-col items-center gap-4"
-          style={{ animation: 'fadeInUp 0.55s 0.28s ease both', opacity: 0 }}
-        >
-          <button
-            onClick={scrollToForm}
-            className="cursor-pointer rounded-lg bg-primary px-10 py-4 font-display text-xl font-bold uppercase tracking-wide text-primary-foreground transition-all hover:scale-105 hover:shadow-[0_0_40px_oklch(0.83_0.17_86_/_0.25)]"
-          >
-            Apply for Beta Access
-          </button>
-          <span className="text-sm text-muted-foreground">
-            Approval required · Limited spots · $10/mo billed annually
-          </span>
         </div>
       </section>
 

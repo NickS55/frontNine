@@ -100,3 +100,188 @@ html, body {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+/* ---------- Dugout hero (components/DugoutHero.jsx) ----------
+   One rendered plate on a fixed-aspect stage that always covers the screen. Things placed on the
+   stage in percentages stay glued to the picture at every size. */
+.dug {
+  container-type: size;
+  position: relative;
+  z-index: 10;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  background: #05070b;
+  color: #f1eee7;
+}
+
+.dug-stage {
+  position: absolute;
+  /* pinned to the top: the top edge of the picture is always the top edge of the page, and any
+     overflow is cropped from the bottom and the sides */
+  top: 0;
+  left: 50%;
+  /* cover: as wide as the screen, or as wide as the plate must be to fill its height. On very wide
+     screens it stops growing once 18% of its height is off the bottom, so the headline and the bench
+     are never cropped; the sides then fade into the dark page. */
+  width: max(calc(100cqh * var(--plate-ratio)), min(100cqw, calc(122cqh * var(--plate-ratio))));
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+  transform-origin: 50% 0;
+  transform: translateX(-50%) scale(1.025);
+  transition: opacity 500ms ease-out;
+  opacity: 0;
+  user-select: none;
+}
+.dug-stage[data-loaded] { opacity: 1; }
+
+.dug-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dug-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(196, 228, 255, 0.34), rgba(196, 228, 255, 0));
+  mix-blend-mode: screen;
+  filter: blur(8px);
+}
+.dug-dust {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* film grain and a lens vignette, so the plate reads as a photograph */
+.dug-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 75% 75% at 50% 48%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 240px 240px;
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+
+/* the dark: everything the lamp lights sits under this layer */
+.dug-dark {
+  position: absolute;
+  inset: -2%;
+  pointer-events: none;
+  background: #0b1222;
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+}
+/* a fluorescent tube catches on the second try */
+[data-light="on"] .dug-dark {
+  opacity: 0;
+  animation: dug-strike 460ms linear;
+}
+@keyframes dug-strike {
+  0% { opacity: 0.94; }
+  9% { opacity: 0.35; }
+  18%, 46% { opacity: 0.9; }
+  58% { opacity: 0.25; }
+  68% { opacity: 0.5; }
+  100% { opacity: 0; }
+}
+
+/* chrome over the picture */
+.dug-nav {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1.25rem, 3vw, 2rem);
+  animation: dug-rise 600ms 150ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.dug-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #f1eee7;
+  text-decoration: none;
+}
+.dug-links { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); }
+.dug-link {
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #f1eee7;
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+.dug-link:hover, .dug-link:focus-visible { color: var(--primary); }
+.dug-link-wide { display: none; }
+@media (min-width: 40rem) { .dug-link-wide { display: inline; } }
+
+.dug-foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 5rem clamp(1.25rem, 3vw, 2rem) 1.75rem;
+  /* neutral scrim so the words hold over the floor of the picture */
+  background: linear-gradient(to top, rgba(4, 6, 10, 0.92) 0%, rgba(4, 6, 10, 0.7) 45%, rgba(4, 6, 10, 0) 100%);
+  pointer-events: none;
+}
+.dug-foot > * { pointer-events: auto; }
+.dug-pitch {
+  max-width: 34rem;
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  line-height: 1.45;
+  color: #f1eee7;
+  animation: dug-rise 600ms 1500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.dug-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+  animation: dug-rise 600ms 1580ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.dug-apply {
+  padding: 0.95rem 1.6rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--primary);
+  color: #0b1020;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms ease-out, background-color 150ms ease-out;
+}
+.dug-apply:hover { background: #ffd95e; transform: translateY(-2px); }
+.dug-apply:active { transform: translateY(0) scale(0.98); }
+.dug-apply:focus-visible { outline: 2px solid #f1eee7; outline-offset: 3px; }
+.dug-terms { font-size: 0.875rem; color: #c9c6bf; }
+
+@media (min-width: 48rem) {
+  .dug-foot { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 3rem; }
+  .dug-action { align-items: flex-end; }
+}
+
+@keyframes dug-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-light="on"] .dug-dark { animation: dug-brighten 400ms ease-out; }
+  .dug-nav, .dug-pitch, .dug-action { animation: dug-appear 300ms ease-out both; }
+  @keyframes dug-brighten { from { opacity: 0.94; } }
+  @keyframes dug-appear { from { opacity: 0; } }
+}
