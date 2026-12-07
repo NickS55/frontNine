@@ -136,9 +136,9 @@ export function DugoutHero({ onApply }) {
         </p>
         <div className="dug-action">
           <button type="button" className="dug-apply" onClick={onApply}>
-            Apply for beta access
+            Book a demo
           </button>
-          <span className="dug-terms">Limited spots. $10 a month, billed annually.</span>
+          <span className="dug-terms">$10 a month, billed annually.</span>
         </div>
       </div>
     </section>

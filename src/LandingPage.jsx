@@ -120,28 +120,17 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Beta Signup */}
+      {/* Book a demo */}
       <section ref={formRef} className="relative z-10 px-6 py-20">
         <div className="mx-auto max-w-2xl">
-          <div className="mb-12 text-center">
+          <div className="mb-10 text-center">
             <h2 className="font-display mb-4 text-4xl font-bold uppercase tracking-wide md:text-5xl">
-              Join the<br />
-              <span className="text-primary">Founding Coaches</span>
+              Book a <span className="text-primary">Demo</span>
             </h2>
             <p className="leading-relaxed text-muted-foreground">
-              We&apos;re hand-selecting a small group of serious coaches to become
-              Founding Members. Spots are limited and acceptance is not guaranteed.
-              We&apos;re looking for programs that are ready to use data to develop
-              their players. Founding Members lock in at $10/month, billed annually.
+              See how All Nine charts a bullpen and tracks your staff&apos;s arms. Leave your
+              details and we&apos;ll email you to set up a time. $10 a month, billed annually.
             </p>
-
-            <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
-              {['Locked-in Founding Member pricing', 'Talk directly with the team', 'Shape what gets built', 'High school & travel ball focus'].map(perk => (
-                <span key={perk} className="flex items-center gap-1.5 rounded-full border border-border/50 px-3 py-1 text-xs text-muted-foreground">
-                  <span className="text-primary">✓</span> {perk}
-                </span>
-              ))}
-            </div>
           </div>
 
           <BetaSignupForm />
