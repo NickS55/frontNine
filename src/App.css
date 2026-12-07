@@ -128,7 +128,9 @@ html, body {
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
   transform-origin: 50% 0;
-  transform: translateX(-50%) scale(1.025);
+  /* --shift slides the painted headline to the middle of the screen; --zoom grows the picture just
+     enough that the slide never opens a gap at the edge */
+  transform: translateX(calc(-50% + var(--shift, 0) * var(--zoom, 1.025) * 100%)) scale(var(--zoom, 1.025));
   transition: opacity 500ms ease-out;
   opacity: 0;
   user-select: none;
@@ -212,7 +214,7 @@ html, body {
   .dug-stage {
     top: var(--nav-h);
     width: max(100cqw, calc((100cqh - var(--nav-h)) * 1.07 * var(--plate-ratio)));
-    transform: translate(-50%, -6.5%) scale(1.025);
+    transform: translate(calc(-50% + var(--shift, 0) * var(--zoom, 1.025) * 100%), -6.5%) scale(var(--zoom, 1.025));
   }
 }
 .dug-wordmark {
@@ -241,51 +243,50 @@ html, body {
   position: absolute;
   inset: auto 0 0;
   display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  justify-content: center;
   padding: 5rem clamp(1.25rem, 3vw, 2rem) 1.75rem;
   /* neutral scrim so the words hold over the floor of the picture */
   background: linear-gradient(to top, rgba(4, 6, 10, 0.92) 0%, rgba(4, 6, 10, 0.7) 45%, rgba(4, 6, 10, 0) 100%);
   pointer-events: none;
 }
-.dug-foot > * { pointer-events: auto; }
 .dug-pitch {
   max-width: 34rem;
   margin: 0;
   font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
   line-height: 1.45;
+  text-align: center;
   color: #f1eee7;
   animation: dug-rise 600ms 1500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+/* sits on the picture, centred under the headline (placed from regions.json) */
 .dug-action {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.625rem;
-  animation: dug-rise 600ms 1580ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  position: absolute;
+  z-index: 1;
+  transform: translateX(-50%);
+  animation: dug-rise-centered 600ms 1580ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .dug-apply {
-  padding: 0.95rem 1.6rem;
+  padding: 0.95rem 2rem;
   border: 0;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--primary);
   color: #0b1020;
   font: inherit;
   font-size: 1.0625rem;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   transition: transform 150ms ease-out, background-color 150ms ease-out;
 }
 .dug-apply:hover { background: #ffd95e; transform: translateY(-2px); }
 .dug-apply:active { transform: translateY(0) scale(0.98); }
 .dug-apply:focus-visible { outline: 2px solid #f1eee7; outline-offset: 3px; }
-.dug-terms { font-size: 0.875rem; color: #c9c6bf; }
 
-@media (min-width: 48rem) {
-  .dug-foot { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 3rem; }
-  .dug-action { align-items: flex-end; }
+@keyframes dug-rise-centered {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
-
 @keyframes dug-rise {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -293,7 +294,8 @@ html, body {
 
 @media (prefers-reduced-motion: reduce) {
   [data-light="on"] .dug-dark { animation: dug-brighten 400ms ease-out; }
-  .dug-nav, .dug-pitch, .dug-action { animation: dug-appear 300ms ease-out both; }
+  .dug-nav, .dug-pitch { animation: dug-appear 300ms ease-out both; }
+  .dug-action { animation: dug-appear 300ms ease-out both; }
   @keyframes dug-brighten { from { opacity: 0.94; } }
   @keyframes dug-appear { from { opacity: 0; } }
 }

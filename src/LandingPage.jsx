@@ -19,7 +19,7 @@ export default function LandingPage() {
     <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <FloatingEquipment />
 
-      <DugoutHero onApply={scrollToForm} />
+      <DugoutHero onBookDemo={scrollToForm} />
 
       {/* Demo video */}
       <section className="relative z-10 px-6 pb-16 pt-24">

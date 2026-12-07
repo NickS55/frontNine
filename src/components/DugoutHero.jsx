@@ -23,7 +23,7 @@ const PLATES = {
 const pct = (n) => `${n * 100}%`
 const place = ([l, t, r, b]) => ({ left: pct(l), top: pct(t), width: pct(r - l), height: pct(b - t) })
 
-export function DugoutHero({ onApply }) {
+export function DugoutHero({ onBookDemo }) {
   const { isSignedIn } = useUser()
   const [variant, setVariant] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia?.(TALL_QUERY).matches ? 'tall' : 'wide',
@@ -85,8 +85,11 @@ export function DugoutHero({ onApply }) {
   const plate = PLATES[variant]
   const [w, h] = plate.aspect
   const [ll, lt, lr, lb] = plate.lamp
-  const [, , , bb] = plate.sign
+  const [sl, , sr, bb] = plate.sign
   const air = [ll - 0.03, lb, lr + 0.03, Math.min(bb + 0.12, 1)]
+  // The painted headline isn't always in the middle of the render; slide the picture so it is.
+  const signCx = (sl + sr) / 2
+  const shift = 0.5 - signCx
 
   return (
     <section className="dug" data-variant={variant}>
@@ -96,7 +99,12 @@ export function DugoutHero({ onApply }) {
         className="dug-stage"
         data-light={light}
         data-loaded={loaded ? '' : undefined}
-        style={{ '--plate-ratio': w / h, aspectRatio: `${w} / ${h}` }}
+        style={{
+          '--plate-ratio': w / h,
+          '--shift': shift,
+          '--zoom': 1.025 + 2 * Math.abs(shift),
+          aspectRatio: `${w} / ${h}`,
+        }}
       >
         <img
           ref={imgRef}
@@ -113,6 +121,13 @@ export function DugoutHero({ onApply }) {
         <Dust on={light === 'on' && loaded} style={place(air)} />
         <div className="dug-grain" aria-hidden="true" />
         <div ref={darkRef} className="dug-dark" aria-hidden="true" />
+
+        {/* the call to action hangs on the wall right under the headline */}
+        <div className="dug-action" style={{ left: pct(signCx), top: pct(bb + 0.03) }}>
+          <button type="button" className="dug-apply" onClick={onBookDemo}>
+            Book a demo
+          </button>
+        </div>
       </div>
 
       <nav className="dug-nav" aria-label="Main">
@@ -134,12 +149,6 @@ export function DugoutHero({ onApply }) {
           Chart every bullpen with just a phone, keep every arm healthy, and show each pitcher how
           they are improving.
         </p>
-        <div className="dug-action">
-          <button type="button" className="dug-apply" onClick={onApply}>
-            Book a demo
-          </button>
-          <span className="dug-terms">$10 a month, billed annually.</span>
-        </div>
       </div>
     </section>
   )
