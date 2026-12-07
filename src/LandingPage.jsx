@@ -129,7 +129,7 @@ export default function LandingPage() {
             </h2>
             <p className="leading-relaxed text-muted-foreground">
               See how All Nine charts a bullpen and tracks your staff&apos;s arms. Leave your
-              details and we&apos;ll email you to set up a time. $10 a month, billed annually.
+              details and we&apos;ll email you to set up a time.
             </p>
           </div>
 
